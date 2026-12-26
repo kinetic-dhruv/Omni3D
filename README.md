@@ -19,19 +19,22 @@ Omni3D/
 │   │   └── asset_manifest.schema.json     # Standard JSON manifest contract for external model pipelines
 │   └── examples/
 │       └── hero_fighter_manifest.json     # Example character + weapon + socket manifest
-└── animation-pipeline/                    # Complete blender-vfx-mcp server & Blender addon
-    ├── README.md
-    ├── UNIVERSAL_AI_PROMPT.md             # Copy-paste system prompt for ANY AI client
-    ├── setup.sh / setup.ps1               # One-command installers (macOS/Linux & Windows)
-    ├── dist/
-    │   └── blender_vfx_mcp_addon.zip      # Ready-to-install Blender 4.0+ addon
-    ├── src/blender_vfx_mcp/               # FastMCP server (40+ typed tools), schemas & TCP client
-    ├── blender_addon/                     # Main-thread safe bpy.app.timers bridge & 10 handler modules
-    ├── skills/blender-vfx-pipeline/       # SKILL.md workflow for skill-aware AI agents
-    ├── examples/
-    │   ├── combat_slash_blueprint.json    # Declarative ShotBlueprint example
-    │   └── sword_duel_showcase.py         # Full 120f fast-paced R15 sword duel showcase
-    └── tests/                             # Unit, MCP stdio handshake & live TCP bridge tests
+├── animation-pipeline/                    # Complete blender-vfx-mcp server & Blender addon
+│   ├── README.md
+│   ├── UNIVERSAL_AI_PROMPT.md             # Copy-paste system prompt for ANY AI client
+│   ├── setup.sh / setup.ps1               # One-command installers (macOS/Linux & Windows)
+│   ├── dist/
+│   │   └── blender_vfx_mcp_addon.zip      # Ready-to-install Blender 4.0+ addon
+│   ├── src/blender_vfx_mcp/               # FastMCP server (40+ typed tools), schemas & TCP client
+│   ├── blender_addon/                     # Main-thread safe bpy.app.timers bridge & 10 handler modules
+│   ├── skills/blender-vfx-pipeline/       # SKILL.md workflow for skill-aware AI agents
+│   ├── examples/
+│   │   ├── combat_slash_blueprint.json    # Declarative ShotBlueprint example
+│   │   └── sword_duel_showcase.py         # Full 120f fast-paced R15 sword duel showcase
+│   └── tests/                             # Unit, MCP stdio handshake & live TCP bridge tests
+└── worker/                                # Cloudflare Worker serving https://omni3d.dgps.dev
+    ├── wrangler.jsonc
+    └── src/index.js
 ```
 
 ---
@@ -60,26 +63,23 @@ Outputs: MP4 / PNG Previews / GLB / FBX / USD / Alembic / .blend
 
 ---
 
-## Quick Start (3 Steps)
-
-### 1. Set up the MCP server
-Requires Python 3.10+ and [`uv`](https://docs.astral.sh/uv/).
+## One-Command Setup (Hosted at [`omni3d.dgps.dev`](https://omni3d.dgps.dev))
 
 **macOS / Linux:**
 ```bash
-cd animation-pipeline
-./setup.sh
+curl -fsSL https://omni3d.dgps.dev/install.sh | bash
 ```
 
 **Windows (PowerShell):**
 ```powershell
-cd animation-pipeline
-.\setup.ps1
+irm https://omni3d.dgps.dev/install.ps1 | iex
 ```
+
+*(Clones or updates `Omni3D` into `~/Omni3D`, installs `uv` & Python dependencies, runs self-tests, and prints the ready-to-paste MCP JSON config for your machine. Fetch the universal AI prompt anytime at [`https://omni3d.dgps.dev/prompt`](https://omni3d.dgps.dev/prompt).)*
 
 ### 2. Install & start the Blender addon
 1. Open **Blender 4.0+**.
-2. Go to **Edit → Preferences → Add-ons → Install from Disk** and pick `animation-pipeline/dist/blender_vfx_mcp_addon.zip`.
+2. Go to **Edit → Preferences → Add-ons → Install from Disk** and pick `~/Omni3D/animation-pipeline/dist/blender_vfx_mcp_addon.zip`.
 3. Enable **Interface: Blender VFX & Animation MCP Bridge**.
 4. In the 3D Viewport, press **`N`** → **VFX MCP** tab → click **Start VFX MCP Bridge** (default port `9876`).
 
