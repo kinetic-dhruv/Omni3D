@@ -1,0 +1,28 @@
+{
+  "asset_id": "hero_fighter",
+  "filepath": "./assets/hero_fighter.glb",
+  "root_name": "Hero_Root",
+  "location": [-2.5, 0.0, 0.0],
+  "rotation_deg": [0.0, 0.0, -90.0],
+  "scale": 1.0,
+  "sockets": [
+    { "socket_name": "chest_center", "local_offset": [0.0, 0.0, 1.32] },
+    { "socket_name": "head_center", "local_offset": [0.0, 0.0, 1.85] },
+    { "socket_name": "hand_R", "local_offset": [0.71, 0.08, 1.15] },
+    { "socket_name": "hand_L", "local_offset": [-0.71, 0.08, 1.15] },
+    { "socket_name": "foot_R", "local_offset": [0.24, 0.0, 0.0] },
+    { "socket_name": "foot_L", "local_offset": [-0.24, 0.0, 0.0] }
+  ],
+  "weapons": [
+    {
+      "asset_id": "hero_blade",
+      "filepath": "./assets/hero_blade.glb",
+      "attach_to_socket": "SOCKET_Hero_Root_hand_R",
+      "sockets": [
+        { "socket_name": "blade_base", "local_offset": [0.0, 0.24, 0.0] },
+        { "socket_name": "blade_mid", "local_offset": [0.0, 1.25, 0.0] },
+        { "socket_name": "blade_tip", "local_offset": [0.0, 2.15, 0.0] }
+      ]
+    }
+  ]
+}

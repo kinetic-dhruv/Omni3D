@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omni3d.local/schemas/asset_manifest.schema.json",
+  "title": "Omni3D Asset Manifest",
+  "description": "Standard handoff format from any external 3D model pipeline into the Omni3D animation-pipeline.",
+  "type": "object",
+  "required": ["asset_id", "filepath"],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "description": "Unique identifier for the asset inside the Blender scene."
+    },
+    "filepath": {
+      "type": "string",
+      "description": "Path to .glb, .gltf, .fbx, .obj, .usd/.usda/.usdc, or .blend model file."
+    },
+    "root_name": {
+      "type": "string",
+      "description": "Optional custom name for the root Empty parent."
+    },
+    "location": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [0.0, 0.0, 0.0]
+    },
+    "rotation_deg": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [0.0, 0.0, 0.0]
+    },
+    "scale": {
+      "oneOf": [
+        { "type": "number" },
+        {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      ],
+      "default": 1.0
+    },
+    "sockets": {
+      "type": "array",
+      "description": "Named VFX, weapon, contact, and grounding anchor sockets attached to the asset.",
+      "items": {
+        "type": "object",
+        "required": ["socket_name"],
+        "properties": {
+          "socket_name": { "type": "string" },
+          "bone_name": { "type": ["string", "null"] },
+          "local_offset": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3,
+            "default": [0.0, 0.0, 0.0]
+          },
+          "rotation_deg": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3,
+            "default": [0.0, 0.0, 0.0]
+          }
+        },
+        "additionalProperties": false
+      },
+      "default": []
+    }
+  },
+  "additionalProperties": true
+}

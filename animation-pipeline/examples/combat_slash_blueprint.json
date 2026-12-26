@@ -1,0 +1,147 @@
+{
+  "shot_name": "Plasma_Blade_Impact_Shot",
+  "scene": {
+    "clear_scene": true,
+    "fps": 30,
+    "frame_start": 1,
+    "frame_end": 90,
+    "render_engine": "EEVEE",
+    "motion_blur": true,
+    "world_color": [0.012, 0.016, 0.03],
+    "world_strength": 0.25
+  },
+  "procedural_models": [
+    {
+      "name": "Arena_Floor",
+      "primitive": "plane",
+      "size": 24.0,
+      "location": [0.0, 0.0, 0.0],
+      "material": {
+        "name": "DarkObsidian",
+        "base_color": [0.03, 0.035, 0.05, 1.0],
+        "metallic": 0.4,
+        "roughness": 0.22
+      }
+    },
+    {
+      "name": "Plasma_Blade",
+      "primitive": "blade",
+      "location": [0.0, 0.0, 1.4],
+      "material": {
+        "name": "PlasmaBladeMat",
+        "base_color": [0.1, 0.7, 1.0, 1.0],
+        "metallic": 0.9,
+        "roughness": 0.15,
+        "emission_color": [0.25, 0.85, 1.0, 1.0],
+        "emission_strength": 14.0
+      },
+      "sockets": [
+        { "socket_name": "blade_base", "local_offset": [0.0, 0.0, -0.5] },
+        { "socket_name": "blade_tip", "local_offset": [0.0, 0.0, 0.7] }
+      ]
+    }
+  ],
+  "procedural_motions": [
+    {
+      "object_name": "Plasma_Blade",
+      "motion_type": "combat_slash",
+      "frame_start": 10,
+      "frame_end": 48,
+      "intensity": 1.35
+    }
+  ],
+  "hitstops": [
+    {
+      "object_names": ["Plasma_Blade"],
+      "hitstop_frame": 27,
+      "freeze_frames": 4,
+      "slowmo_frames": 8,
+      "slowmo_factor": 1.5
+    }
+  ],
+  "ribbons": [
+    {
+      "name": "Slash_Energy_Ribbon",
+      "tip_target": "SOCKET_Plasma_Blade_blade_tip",
+      "base_target": "SOCKET_Plasma_Blade_blade_base",
+      "frame_start": 16,
+      "frame_end": 34,
+      "core_color": [0.7, 0.95, 1.0],
+      "edge_color": [0.1, 0.3, 1.0],
+      "emission_strength": 24.0,
+      "fade_frames": 12
+    }
+  ],
+  "shockwaves": [
+    {
+      "name": "Impact_Shockwave_Ring",
+      "shape": "ring",
+      "location": [0.55, -0.5, 0.15],
+      "impact_frame": 27,
+      "duration": 20,
+      "max_radius": 6.5,
+      "core_color": [0.85, 0.95, 1.0],
+      "edge_color": [0.15, 0.55, 1.0],
+      "emission_strength": 26.0
+    }
+  ],
+  "particles": [
+    {
+      "name": "Impact_Sparks",
+      "preset": "sparks",
+      "location": [0.55, -0.5, 1.2],
+      "frame_start": 27,
+      "frame_end": 32,
+      "count": 320,
+      "lifetime": 40,
+      "speed": 9.0,
+      "color": [1.0, 0.65, 0.18],
+      "emission_strength": 22.0
+    }
+  ],
+  "impact_lights": [
+    {
+      "name": "Impact_Flash_Light",
+      "location": [0.55, -0.5, 1.5],
+      "impact_frame": 27,
+      "peak_energy": 4000.0,
+      "decay_frames": 14,
+      "color": [0.4, 0.85, 1.0]
+    }
+  ],
+  "destructions": [
+    {
+      "name": "Target_Shatter",
+      "location": [0.65, -0.6, 1.1],
+      "shard_count": 18,
+      "impact_frame": 27,
+      "blast_strength": 550.0,
+      "ground_object": "Arena_Floor"
+    }
+  ],
+  "camera": {
+    "name": "Hero_Cam",
+    "preset": "orbit",
+    "location": [0.0, -6.5, 2.1],
+    "target_location": [0.2, -0.2, 1.2],
+    "focal_length": 35.0,
+    "use_dof": true,
+    "fstop": 2.4
+  },
+  "camera_shakes": [
+    {
+      "camera_name": "Hero_Cam",
+      "impact_frame": 27,
+      "duration": 18,
+      "amplitude": 0.28
+    }
+  ],
+  "compositor": {
+    "glare_type": "FOG_GLOW",
+    "glare_threshold": 1.1,
+    "chromatic_aberration": 0.012,
+    "impact_frame": 27,
+    "impact_flash_exposure": 1.15,
+    "impact_dispersion": 0.048
+  }
+}

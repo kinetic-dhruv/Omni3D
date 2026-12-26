@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blender-vfx-mcp"
+version = "0.1.0"
+description = "AI-driven 3D Model, Animation, Physics, Cinematic, and VFX Pipeline for Blender via MCP"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.6.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+blender-vfx-mcp = "blender_vfx_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/blender_vfx_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
