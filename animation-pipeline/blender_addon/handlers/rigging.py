@@ -11,6 +11,7 @@ except ImportError:
     bpy = None  # type: ignore
 
 from .common import assign_material, ensure_material, get_object, link_to_collection, set_active_single
+from .avatar import create_avatar
 from .modeling import handle_register_socket
 
 
@@ -506,6 +507,7 @@ def handle_add_ik_constraint(params: dict[str, Any]) -> dict[str, Any]:
 
 def get_handlers() -> dict[str, Callable[[dict[str, Any]], dict[str, Any]]]:
     return {
+        "create_block_avatar": create_avatar,
         "create_block_combat_rig": handle_create_block_combat_rig,
         "create_humanoid_rig": handle_create_humanoid_rig,
         "bind_mesh_to_rig": handle_bind_mesh_to_rig,

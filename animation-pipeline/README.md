@@ -112,3 +112,29 @@ Pass any `.glb`, `.fbx`, `.obj`, `.usd`, or `.blend` from an external model gene
 ```bash
 uv run pytest -v
 ```
+
+### Pip, an articulated block avatar
+
+Open [Pip.blend](examples/Pip.blend) and play frames 1–144 at 24 fps.
+The timeline marks idle (1), wave (37) and an in-place walk (97).
+Frame 145 matches the initial pose for looping. Use the camera view for the studio composition.
+
+Call `create_block_avatar(name="Pip", location=[0, 0, 0], animate=True)`
+to add the character to an existing scene. The root sits at floor level and faces
+−Y. The tool returns a collection and a map of part names. Set `animate=False`
+for an unkeyed figure. The tool leaves the scene camera, lighting and playback
+rate alone. Use the example file for the complete studio setup.
+
+Rotate the shoulder, elbow, wrist, hip, knee and ankle empties to pose each side.
+Each sleeve and trouser leg uses a single tapered mesh with a weighted Hook
+modifier across the joint. Keep those modifiers live for posing. Finger pivots
+control curl and spread. The supplied motion uses an analytic two-link leg
+solve on flat ground. Extreme manual poses can still fold the fabric.
+
+From the animation-pipeline directory, rebuild the example or test both
+static and animated characters in a fresh Blender process.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P examples/avatar.py
+blender -b --factory-startup --python-exit-code 1 -P tests/check_avatar.py
+```

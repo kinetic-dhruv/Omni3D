@@ -252,6 +252,14 @@ def list_sockets(owner_name: str | None = None) -> str:
 
 
 @mcp.tool()
+def create_block_avatar(
+    name: str = "Pip", location: list[float] | None = None, animate: bool = True
+) -> str:
+    """Create a clothed segmented block avatar facing -Y with optional idle, wave and in-place walk (frames 1–144 at 24 fps)."""
+    return _call("create_block_avatar", {"name": name, "location": location, "animate": animate})
+
+
+@mcp.tool()
 def create_block_combat_rig(
     name: str = "BlockFighter",
     preset: Literal["R6", "R15"] = "R6",
