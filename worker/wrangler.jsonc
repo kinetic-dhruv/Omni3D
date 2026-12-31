@@ -4,10 +4,9 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-26",
   "routes": [
-    {
-      "pattern": "omni3d.dgps.dev",
-      "custom_domain": true
-    }
+    { "pattern": "armature.kategar.click", "custom_domain": true },
+    { "pattern": "kategar.click/armature", "zone_name": "kategar.click" },
+    { "pattern": "kategar.click/armature/*", "zone_name": "kategar.click" }
   ],
   "observability": {
     "enabled": true,

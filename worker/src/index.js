@@ -887,11 +887,11 @@ const LANDING_HTML = `<!doctype html>
             </p>
             <div class="cta-row">
               <a class="pill-btn primary" href="#setup">One-Command Setup</a>
-              <a class="pill-btn" href="/prompt">Universal AI Prompt</a>
+              <a class="pill-btn" href="https://armature.kategar.click/prompt">Universal AI Prompt</a>
               <a class="pill-btn" href="${REPO_URL}" target="_blank" rel="noreferrer">View Source</a>
             </div>
             <div class="hero-cmd" role="region" aria-label="Quick install command">
-              <code id="hero-cmd-text">curl -fsSL https://omni3d.dgps.dev/install.sh | bash</code>
+              <code id="hero-cmd-text">curl -fsSL https://armature.kategar.click/install.sh | bash</code>
               <button type="button" class="pill-btn" data-copy="hero-cmd-text">Copy</button>
             </div>
             <a href="#statement" class="scroll-hint"><span class="bar"></span>Scroll to lock sections</a>
@@ -1039,12 +1039,12 @@ const LANDING_HTML = `<!doctype html>
         <div class="install-grid reveal">
           <div class="cmd-card">
             <div class="cmd-label"><span>macOS / Linux</span><button type="button" class="pill-btn ghost" data-copy="cmd-sh">Copy</button></div>
-            <div class="cmd-box"><code id="cmd-sh">curl -fsSL https://omni3d.dgps.dev/install.sh | bash</code></div>
+            <div class="cmd-box"><code id="cmd-sh">curl -fsSL https://armature.kategar.click/install.sh | bash</code></div>
           </div>
 
           <div class="cmd-card">
             <div class="cmd-label"><span>Windows PowerShell</span><button type="button" class="pill-btn ghost" data-copy="cmd-ps">Copy</button></div>
-            <div class="cmd-box"><code id="cmd-ps">irm https://omni3d.dgps.dev/install.ps1 | iex</code></div>
+            <div class="cmd-box"><code id="cmd-ps">irm https://armature.kategar.click/install.ps1 | iex</code></div>
           </div>
 
           <div class="cmd-card span-2">
@@ -1069,7 +1069,7 @@ const LANDING_HTML = `<!doctype html>
         <div class="steps-row reveal">
           <div class="step-chip"><strong>1. Run the installer</strong>Clones Armature to <code>~/Omni3D</code>, installs <code>uv</code> &amp; deps, and passes self-tests.</div>
           <div class="step-chip"><strong>2. Enable Blender addon</strong>Install <code>animation-pipeline/dist/blender_vfx_mcp_addon.zip</code> &amp; press <strong>N</strong> → <strong>VFX MCP</strong> → <strong>Start</strong>.</div>
-          <div class="step-chip"><strong>3. Paste AI prompt</strong>Load <a href="/prompt" style="color: var(--text-bright);">/prompt</a> into your AI's system instructions and start directing shots.</div>
+          <div class="step-chip"><strong>3. Paste AI prompt</strong>Load <a href="https://armature.kategar.click/prompt" style="color: var(--text-bright);">/prompt</a> into your AI's system instructions and start directing shots.</div>
         </div>
       </div>
     </section>
@@ -1088,14 +1088,14 @@ const LANDING_HTML = `<!doctype html>
         </div>
         <div class="footer-links">
           <a href="${REPO_URL}" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="/prompt">Universal AI Prompt</a>
-          <a href="/install.sh">install.sh</a>
-          <a href="/install.ps1">install.ps1</a>
-          <a href="/health">Health</a>
+          <a href="https://armature.kategar.click/prompt">Universal AI Prompt</a>
+          <a href="https://armature.kategar.click/install.sh">install.sh</a>
+          <a href="https://armature.kategar.click/install.ps1">install.ps1</a>
+          <a href="https://armature.kategar.click/health">Health</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>omni3d.dgps.dev · Cloudflare Workers</span>
+        <span>armature.kategar.click · Cloudflare Workers</span>
         <span>kategar777/Armature · Blender 4.0+ MCP</span>
       </div>
     </div>
@@ -1614,7 +1614,7 @@ const BASE_HEADERS = {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const { pathname } = url;
+    const pathname = url.pathname.replace(/^\/armature(?=\/|$)/, "") || "/";
 
     console.log(
       JSON.stringify({

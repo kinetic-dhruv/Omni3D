@@ -32,7 +32,7 @@ Armature/
 │   │   ├── combat_slash_blueprint.json    # Declarative ShotBlueprint example
 │   │   └── sword_duel_showcase.py         # Full 120f fast-paced R15 sword duel showcase
 │   └── tests/                             # Unit, MCP stdio handshake & live TCP bridge tests
-└── worker/                                # Cloudflare Worker serving https://omni3d.dgps.dev
+└── worker/                                # Cloudflare Worker serving https://armature.kategar.click
     ├── wrangler.jsonc
     └── src/index.js
 ```
@@ -63,19 +63,19 @@ Outputs: MP4 / PNG Previews / GLB / FBX / USD / Alembic / .blend
 
 ---
 
-## One-Command Setup (Hosted at [`omni3d.dgps.dev`](https://omni3d.dgps.dev))
+## One-Command Setup (Hosted at [`armature.kategar.click`](https://armature.kategar.click))
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://omni3d.dgps.dev/install.sh | bash
+curl -fsSL https://armature.kategar.click/install.sh | bash
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm https://omni3d.dgps.dev/install.ps1 | iex
+irm https://armature.kategar.click/install.ps1 | iex
 ```
 
-*(Clones or updates `Armature` into `~/Omni3D`, installs `uv` & Python dependencies, runs self-tests, and prints the ready-to-paste MCP JSON config for your machine. Fetch the universal AI prompt anytime at [`https://omni3d.dgps.dev/prompt`](https://omni3d.dgps.dev/prompt).)*
+*(Clones or updates `Armature` into `~/Omni3D`, installs `uv` & Python dependencies, runs self-tests, and prints the ready-to-paste MCP JSON config for your machine. Fetch the universal AI prompt anytime at [`https://armature.kategar.click/prompt`](https://armature.kategar.click/prompt).)*
 
 ### 2. Install & start the Blender addon
 1. Open **Blender 4.0+**.
