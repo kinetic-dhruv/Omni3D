@@ -1,15 +1,15 @@
-# Omni3D
+# Armature
 
 **AI-driven 3D Model Pipeline + Animation & VFX Pipeline for Blender via MCP.**
 
-Omni3D lets **any MCP-compatible AI** (Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Antigravity, Gemini CLI, etc.) take 3D assets from any model pipeline—or generate procedural models & articulated rigs—and turn them into **fast-paced, physically grounded 3D animations with stylized VFX, movement collisions, rigid-body physics, and cinematic cameras** inside **Blender 4.0+ / 5.0+**.
+Armature lets **any MCP-compatible AI** (Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Antigravity, Gemini CLI, etc.) take 3D assets from any model pipeline—or generate procedural models & articulated rigs—and turn them into **fast-paced, physically grounded 3D animations with stylized VFX, movement collisions, rigid-body physics, and cinematic cameras** inside **Blender 4.0+ / 5.0+**.
 
 ---
 
 ## Repository Structure
 
 ```text
-Omni3D/
+Armature/
 ├── README.md                              # You are here
 ├── .gitignore
 ├── model-pipeline/                        # 3D Model ingestion, procedural kitbash, arena & Socket Registry
@@ -48,7 +48,7 @@ External Model Pipeline (.glb/.fbx/.obj/.usd/.blend)
 Any AI Agent (Claude / Cursor / Windsurf / Cline / Antigravity / Gemini CLI)
         │  MCP (stdio)
         ▼
-Omni3D Animation Pipeline  (animation-pipeline/src/blender_vfx_mcp/server.py)
+Armature Animation Pipeline  (animation-pipeline/src/blender_vfx_mcp/server.py)
         │  Length-prefixed TCP JSON-RPC (127.0.0.1:9876)
         ▼
 Blender 4.0+ VFX MCP Bridge Addon  (blender_addon/)
@@ -75,7 +75,7 @@ curl -fsSL https://omni3d.dgps.dev/install.sh | bash
 irm https://omni3d.dgps.dev/install.ps1 | iex
 ```
 
-*(Clones or updates `Omni3D` into `~/Omni3D`, installs `uv` & Python dependencies, runs self-tests, and prints the ready-to-paste MCP JSON config for your machine. Fetch the universal AI prompt anytime at [`https://omni3d.dgps.dev/prompt`](https://omni3d.dgps.dev/prompt).)*
+*(Clones or updates `Armature` into `~/Omni3D`, installs `uv` & Python dependencies, runs self-tests, and prints the ready-to-paste MCP JSON config for your machine. Fetch the universal AI prompt anytime at [`https://omni3d.dgps.dev/prompt`](https://omni3d.dgps.dev/prompt).)*
 
 ### 2. Install & start the Blender addon
 1. Open **Blender 4.0+**.

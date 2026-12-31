@@ -1,8 +1,8 @@
-const REPO_URL = "https://github.com/kinetic-dhruv/Omni3D";
-const GIT_URL = "https://github.com/kinetic-dhruv/Omni3D.git";
+const REPO_URL = "https://github.com/kategar777/Armature";
+const GIT_URL = "https://github.com/kategar777/Armature.git";
 const RAW_PROMPT_URL =
-  "https://raw.githubusercontent.com/kinetic-dhruv/Omni3D/main/animation-pipeline/UNIVERSAL_AI_PROMPT.md";
-const ZIP_URL = "https://github.com/kinetic-dhruv/Omni3D/archive/refs/heads/main.zip";
+  "https://raw.githubusercontent.com/kategar777/Armature/main/animation-pipeline/UNIVERSAL_AI_PROMPT.md";
+const ZIP_URL = "https://github.com/kategar777/Armature/archive/refs/heads/main.zip";
 
 const INSTALL_SH = `#!/usr/bin/env bash
 set -euo pipefail
@@ -13,29 +13,29 @@ ZIP_URL="${ZIP_URL}"
 
 echo ""
 echo "  ╔══════════════════════════════════════════════╗"
-echo "  ║           Omni3D One-Command Setup           ║"
+echo "  ║           Armature One-Command Setup           ║"
 echo "  ║  Model + Animation + VFX Pipeline for Blender║"
 echo "  ╚══════════════════════════════════════════════╝"
 echo ""
 
 if [ -d "\$INSTALL_DIR/.git" ]; then
-  echo "[omni3d] Updating existing repo at \$INSTALL_DIR..."
+  echo "[armature] Updating existing repo at \$INSTALL_DIR..."
   git -C "\$INSTALL_DIR" pull --ff-only
 elif command -v git >/dev/null 2>&1; then
-  echo "[omni3d] Cloning \$REPO_URL -> \$INSTALL_DIR..."
+  echo "[armature] Cloning \$REPO_URL -> \$INSTALL_DIR..."
   git clone --depth 1 "\$REPO_URL" "\$INSTALL_DIR"
 else
-  echo "[omni3d] 'git' not found; downloading archive..."
+  echo "[armature] 'git' not found; downloading archive..."
   TMP_ZIP="\$(mktemp -t omni3d-XXXXXX.zip)"
   TMP_DIR="\$(mktemp -d -t omni3d-extract-XXXXXX)"
   curl -fsSL "\$ZIP_URL" -o "\$TMP_ZIP"
   unzip -q "\$TMP_ZIP" -d "\$TMP_DIR"
   mkdir -p "\$INSTALL_DIR"
-  cp -R "\$TMP_DIR"/Omni3D-main/* "\$INSTALL_DIR"/
+  cp -R "\$TMP_DIR"/Armature-main/* "\$INSTALL_DIR"/
   rm -rf "\$TMP_ZIP" "\$TMP_DIR"
 fi
 
-echo "[omni3d] Running animation-pipeline/setup.sh..."
+echo "[armature] Running animation-pipeline/setup.sh..."
 bash "\$INSTALL_DIR/animation-pipeline/setup.sh"
 `;
 
@@ -47,35 +47,35 @@ $ZipUrl = "${ZIP_URL}"
 
 Write-Host ""
 Write-Host "  =============================================="
-Write-Host "          Omni3D One-Command Setup"
+Write-Host "          Armature One-Command Setup"
 Write-Host "  Model + Animation + VFX Pipeline for Blender"
 Write-Host "  =============================================="
 Write-Host ""
 
 if (Test-Path (Join-Path $InstallDir ".git")) {
-    Write-Host "[omni3d] Updating existing repo at $InstallDir..."
+    Write-Host "[armature] Updating existing repo at $InstallDir..."
     git -C $InstallDir pull --ff-only
 } elseif (Get-Command git -ErrorAction SilentlyContinue) {
-    Write-Host "[omni3d] Cloning $RepoUrl -> $InstallDir..."
+    Write-Host "[armature] Cloning $RepoUrl -> $InstallDir..."
     git clone --depth 1 $RepoUrl $InstallDir
 } else {
-    Write-Host "[omni3d] 'git' not found; downloading ZIP archive..."
+    Write-Host "[armature] 'git' not found; downloading ZIP archive..."
     $TmpZip = Join-Path $env:TEMP "omni3d-main.zip"
     $TmpExtract = Join-Path $env:TEMP "omni3d-extract"
     Invoke-WebRequest -Uri $ZipUrl -OutFile $TmpZip
     if (Test-Path $TmpExtract) { Remove-Item $TmpExtract -Recurse -Force }
     Expand-Archive -Path $TmpZip -DestinationPath $TmpExtract -Force
     New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
-    Copy-Item -Path (Join-Path $TmpExtract "Omni3D-main\\*") -Destination $InstallDir -Recurse -Force
+    Copy-Item -Path (Join-Path $TmpExtract "Armature-main\\*") -Destination $InstallDir -Recurse -Force
     Remove-Item $TmpZip -Force
     Remove-Item $TmpExtract -Recurse -Force
 }
 
-Write-Host "[omni3d] Running animation-pipeline\\setup.ps1..."
+Write-Host "[armature] Running animation-pipeline\\setup.ps1..."
 & (Join-Path $InstallDir "animation-pipeline\\setup.ps1")
 `;
 
-const FALLBACK_PROMPT = `# Omni3D Universal AI Prompt
+const FALLBACK_PROMPT = `# Armature Universal AI Prompt
 Connect to Blender via the \`blender-vfx-mcp\` MCP server and follow the 7-stage loop:
 1. ping_blender -> configure_scene -> create_grounded_arena_floor -> import_pipeline_model / create_block_combat_rig(preset="R15")
 2. Fast asymmetric choreography + apply_combat_easing_profile + apply_overlapping_action + add_secondary_life_motion
@@ -92,7 +92,7 @@ const LANDING_HTML = `<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Omni3D — AI 3D Model, Animation &amp; VFX Pipeline</title>
+  <title>Armature — AI 3D Model, Animation &amp; VFX Pipeline</title>
   <meta name="description" content="One-command setup for the AI-driven 3D Model Pipeline and Animation &amp; VFX Pipeline for Blender 4.0+ via MCP." />
   <style>
     :root {
@@ -826,7 +826,7 @@ const LANDING_HTML = `<!doctype html>
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <header class="navbar">
-    <a class="brand" href="#hero" aria-label="Omni3D home">
+    <a class="brand" href="#hero" aria-label="Armature home">
       <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="om-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
@@ -838,7 +838,7 @@ const LANDING_HTML = `<!doctype html>
         <rect class="crossbar" x="11.5" y="18.2" width="3.4" height="2.4" rx="0.6" fill="#0c0d0e" />
         <rect class="crossbar" x="17.1" y="18.2" width="3.4" height="2.4" rx="0.6" fill="#0c0d0e" />
       </svg>
-      <span>Omni3D</span>
+      <span>Armature</span>
     </a>
 
     <nav class="nav-links" aria-label="Primary">
@@ -872,7 +872,7 @@ const LANDING_HTML = `<!doctype html>
           <div class="reveal">
             <div class="eyebrow">Blender 4.0+ · MCP · Any AI</div>
             <h1 class="hero-title">
-              <span class="sr-only">Omni3D</span>
+              <span class="sr-only">Armature</span>
               <span aria-hidden="true">
                 <span class="glyph-swap">
                   <svg viewBox="0 0 40 40" stroke-width="3.2">
@@ -1067,7 +1067,7 @@ const LANDING_HTML = `<!doctype html>
         </div>
 
         <div class="steps-row reveal">
-          <div class="step-chip"><strong>1. Run the installer</strong>Clones Omni3D to <code>~/Omni3D</code>, installs <code>uv</code> &amp; deps, and passes self-tests.</div>
+          <div class="step-chip"><strong>1. Run the installer</strong>Clones Armature to <code>~/Omni3D</code>, installs <code>uv</code> &amp; deps, and passes self-tests.</div>
           <div class="step-chip"><strong>2. Enable Blender addon</strong>Install <code>animation-pipeline/dist/blender_vfx_mcp_addon.zip</code> &amp; press <strong>N</strong> → <strong>VFX MCP</strong> → <strong>Start</strong>.</div>
           <div class="step-chip"><strong>3. Paste AI prompt</strong>Load <a href="/prompt" style="color: var(--text-bright);">/prompt</a> into your AI's system instructions and start directing shots.</div>
         </div>
@@ -1084,7 +1084,7 @@ const LANDING_HTML = `<!doctype html>
             <rect x="11.5" y="18.2" width="3.4" height="2.4" rx="0.6" fill="#090a0b" />
             <rect x="17.1" y="18.2" width="3.4" height="2.4" rx="0.6" fill="#090a0b" />
           </svg>
-          <span>Omni3D</span>
+          <span>Armature</span>
         </div>
         <div class="footer-links">
           <a href="${REPO_URL}" target="_blank" rel="noreferrer">GitHub</a>
@@ -1096,7 +1096,7 @@ const LANDING_HTML = `<!doctype html>
       </div>
       <div class="footer-bottom">
         <span>omni3d.dgps.dev · Cloudflare Workers</span>
-        <span>kinetic-dhruv/Omni3D · Blender 4.0+ MCP</span>
+        <span>kategar777/Armature · Blender 4.0+ MCP</span>
       </div>
     </div>
   </footer>

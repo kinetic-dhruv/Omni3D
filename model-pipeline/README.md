@@ -1,4 +1,4 @@
-# Omni3D — Model Pipeline
+# Armature — Model Pipeline
 
 The **Model Pipeline** handles bringing 3D models (from your own generators, asset libraries, or procedural kitbashing) into Blender with normalized transforms, PBR/HDR emissive materials, collision-ready stages, and **named Socket anchors** so the [`animation-pipeline`](../animation-pipeline/README.md) can attach weapons, trails, sparks, shockwaves, and contact checks dynamically.
 

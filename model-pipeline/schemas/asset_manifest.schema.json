@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://omni3d.local/schemas/asset_manifest.schema.json",
-  "title": "Omni3D Asset Manifest",
-  "description": "Standard handoff format from any external 3D model pipeline into the Omni3D animation-pipeline.",
+  "title": "Armature Asset Manifest",
+  "description": "Standard handoff format from any external 3D model pipeline into the Armature animation-pipeline.",
   "type": "object",
   "required": ["asset_id", "filepath"],
   "properties": {
