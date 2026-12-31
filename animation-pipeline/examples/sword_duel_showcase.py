@@ -509,11 +509,16 @@ def main() -> None:
 
     scene = bpy.context.scene
     if hasattr(scene, "eevee"):
-        scene.eevee.use_soft_shadows = True
-        scene.eevee.shadow_cube_size = "1024"
-        scene.eevee.shadow_cascade_size = "1024"
-        scene.eevee.use_gtao = True
-        scene.eevee.gtao_distance = 0.45
+        # Blender 4.2+ (EEVEE Next) removed some of these settings.
+        for name, value in (
+            ("use_soft_shadows", True),
+            ("shadow_cube_size", "1024"),
+            ("shadow_cascade_size", "1024"),
+            ("use_gtao", True),
+            ("gtao_distance", 0.45),
+        ):
+            if hasattr(scene.eevee, name):
+                setattr(scene.eevee, name, value)
 
     # 1. GROUNDED TILED SLATE ARENA FLOOR
     registry["create_grounded_arena_floor"](
